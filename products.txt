@@ -1,0 +1,4 @@
+F01 350 10 Nasi Lemak
+F02 250 8 Egg Sandwich
+D01 150 15 Mineral Water
+D02 220 12 Iced Milo
