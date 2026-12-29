@@ -1,5 +1,5 @@
 // Shared list (Member 1)
-// Assumptions: up to 50 products, unlimited change, one bank account, money in sen
+// Assumptions: up to 50 products, unlimited change, up to 50 bank accounts, money in sen
 #ifndef SYSTEM_HPP
 #define SYSTEM_HPP
 #include <iostream>
@@ -14,14 +14,18 @@ using namespace std;
 #define SHOP_NAME "SMART VENDING"
 const int MAX_ITEMS = 50;
 
+const int MAX_ACCOUNTS = 50;
+
 class Account {                 // extra topic: data encapsulation
 private:
+    int number;
     int pin;
     int balance;                // in RM
 public:
-    void load();
-    void save();
-    bool checkPin(int typed);
+    bool load(ifstream& in);
+    void save(ofstream& out);
+    bool matches(int typedNumber, int typedPin);
+    int getNumber();
     int getBalance();
     void take(int amount);
 };
@@ -49,8 +53,10 @@ bool isValidMoney(int money);
 int payMoney(int price);
 void giveChange(int change);
 // Member 4
-bool login(Account& user);
+int loadAccounts(Account users[]);
+void saveAccounts(Account users[], int total);
+int login(Account users[], int total);
 void giveNotes(int amount);
-void saveWithdrawal(int amount);
+void saveWithdrawal(int number, int amount);
 void withdrawCash();
 #endif
